@@ -1,4 +1,19 @@
 {
   "version": 1,
-  "files": []
+  "files": [
+    {
+      "folder": "idx",
+      "fileName": "rachaidx",
+      "url": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/catalog-001/rachaidx",
+      "size": 1797052,
+      "sha256": "d748df7f5982baba2fa99d7b178272033812775f3638b297caa45661c435cb06"
+    },
+    {
+      "folder": "idx",
+      "fileName": "rachablob",
+      "url": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/catalog-001/rachablob",
+      "size": 606828544,
+      "sha256": "4e71f9d3b520832b59b6b0b94766ff059018c85a920a0f2d0a592a2bd54845ef"
+    }
+  ]
 }
