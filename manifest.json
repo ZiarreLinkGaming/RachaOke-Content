@@ -14,6 +14,20 @@
       "url": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/catalog-001/rachablob",
       "size": 606828544,
       "sha256": "4e71f9d3b520832b59b6b0b94766ff059018c85a920a0f2d0a592a2bd54845ef"
+    },
+    {
+      "folder": "sound",
+      "fileName": "soundfont.sf2",
+      "url": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/soundfonts-001/soundfont.sf2",
+      "size": 98574116,
+      "sha256": "d63de87525cce532591d91c394fdd1f356aeb970491fb3472aa3a28a266825fd"
+    },
+    {
+      "folder": "sound",
+      "fileName": "Arachno-SoundFont-1.0.sf2",
+      "url": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/soundfonts-001/Arachno-SoundFont-1.0.sf2",
+      "size": 155405818,
+      "sha256": "9a57fb3b6714e69dda12390e351b087e81fc3b1eca15c6b4bbe172799f4cf3cd"
     }
   ]
 }
