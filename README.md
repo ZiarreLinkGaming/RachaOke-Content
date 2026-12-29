@@ -4,12 +4,12 @@ This is the official public runtime repository for app updates and authorized li
 
 ## App updates
 1. Build and test an APK with the same application ID and signing certificate.
-2. Upload it to a tagged GitHub release.
-3. Update `manifest.json` with `appUpdate.versionCode`, `versionName`, `apkUrl`, `changelog`, and `forceUpdate`. Increase the build number for each release. Do not enable forced updates before testing the APK and download.
+2. Upload it to a tagged GitHub release in this repository.
+3. Update `manifest.json` with `appUpdate.versionCode`, `versionName`, `apkUrl`, `changelog`, and `forceUpdate`. Increase the build number for each release. Do not enable forced updates before testing the APK and download. Preserve the library file entries.
 
 ## Library files
-Publish only compatible media and catalog files authorized for distribution. Place the matched index and blob in the same release. In `manifest.json`, list each file with `folder`, `fileName`, `url`, exact `size` in bytes and a SHA-256 hash. The app uses `idx/rachaidx` and `idx/rachablob`.
+The `catalog-001` release is configured in the live `manifest.json` with both catalog files, their exact sizes and SHA-256 digests from GitHub. Android device download and playback testing is still required.
 
-The live empty `files` array is intentionally inactive pending catalog verification. The app must be able to download and verify both files before replacing an existing library.
+Publish only compatible media and catalog files authorized for distribution. Place the matched index and blob in the same release. In `manifest.json`, list each file with `folder`, `fileName`, `url`, exact `size` in bytes and a SHA-256 hash. The app uses `idx/rachaidx` and `idx/rachablob`. The app must download and verify both files before replacing an existing library.
 
 Keep this repository public for anonymous Android downloads; do not put tokens or signing keys in it.
