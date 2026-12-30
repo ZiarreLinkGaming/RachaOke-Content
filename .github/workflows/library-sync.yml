@@ -1,0 +1,118 @@
+name: Sync optional library folders
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/**'
+      - 'bgphoto/**'
+      - 'bgv/**'
+      - 'font/**'
+      - 'mp3s/**'
+      - 'scoring/**'
+      - 'songs/**'
+      - 'sound/**'
+      - 'videos/**'
+      - '.github/workflows/library-sync.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rachaoke-library-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Create folders and publish authorized content
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, shutil, subprocess, tempfile
+          from pathlib import Path
+          REPO = 'ZiarreLinkGaming/RachaOke-Content'
+          TAG = 'library-sync'
+          PREFIX = f'https://github.com/{REPO}/releases/download/{TAG}/'
+          EXT = {'assets':'jpg jpeg png webp bmp gif', 'bgphoto':'jpg jpeg png webp bmp gif',
+                 'bgv':'mp4 mkv avi webm mov m4v', 'font':'ttf otf',
+                 'mp3s':'mp3 wav wma ogg flac m4a aac', 'scoring':'jpg jpeg png webp bmp gif mp4 wav mp3 ogg',
+                 'songs':'mid midi kar mp3 wav ogg flac m4a', 'sound':'sf2', 'videos':'mp4 mkv avi webm mov m4v'}
+          if os.environ['GITHUB_REPOSITORY'].lower() != REPO.lower():
+              raise RuntimeError('Only the official repository can publish.')
+          manifest_path = Path('manifest.json')
+          manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+          existing = manifest['files']
+          manual = [e for e in existing if not e['url'].startswith(PREFIX)]
+          if {e['fileName'] for e in manual if e['folder']=='idx'} != {'rachaidx','rachablob'}:
+              raise RuntimeError('Matched catalog missing; refusing to publish.')
+          for folder in list(EXT) + ['idx']:
+              p = Path(folder); p.mkdir(exist_ok=True)
+              r = p / 'README.md'
+              if not r.exists():
+                  note = ('The matched rachaidx and rachablob are published as release assets. Do not upload placeholders here.' if folder == 'idx' else 'Upload only compatible files you have permission to redistribute. Supported types: ' + EXT[folder] + '. Files are published through the library-sync release and manifest after GitHub Actions succeeds. This README is not downloaded.')
+                  r.write_text('# ' + folder + chr(10)*2 + note + chr(10), encoding='utf-8')
+          readme=Path('README.md')
+          readtext=readme.read_text(encoding='utf-8')
+          if '## Optional library folders' not in readtext:
+              readme.write_text(readtext+chr(10)+'## Optional library folders'+chr(10)+"Add compatible authorized files under [assets](assets/), [bgphoto](bgphoto/), [bgv](bgv/), [font](font/), [mp3s](mp3s/), [scoring](scoring/), [songs](songs/), [sound](sound/) or [videos](videos/). The Actions workflow publishes them to the library-sync release and updates manifest.json. The idx folder is reserved; keep the matched catalog in Releases. Check Actions for completion, then sync from Settings. Existing local files are kept; publish a changed optional file under a new name. GitHub Git files have size limits; use Releases manually for large files. Do not upload credentials or private files."+chr(10),encoding='utf-8')
+          def safe(s):
+              return 1<=len(s)<=120 and s[0].isalnum() and '..' not in s and not s.endswith(('.', ' ')) and all(c.isalnum() or c in "._ ()&'!-" for c in s)
+          def digest(p):
+              h=hashlib.sha256()
+              with p.open('rb') as f:
+                  for b in iter(lambda:f.read(1024*1024),b''): h.update(b)
+              return h.hexdigest()
+          def gh(*args,check=True,capture=False):
+              return subprocess.run(['gh',*args,'--repo',REPO],check=check,text=True,capture_output=capture)
+          names={(e['folder']+'/'+e['fileName']).casefold() for e in manual}
+          planned=[]
+          for folder, allowed in EXT.items():
+              for p in sorted(Path(folder).rglob('*')):
+                  if not p.is_file() or p.suffix.lower().lstrip('.') not in allowed.split(): continue
+                  if p.is_symlink() or len(p.parts)>6 or not all(safe(s) for s in p.parts): raise ValueError(f'Unsafe path: {p}')
+                  size=p.stat().st_size
+                  if not 0<size<=100*1024*1024: raise ValueError(f'Invalid size: {p}; use Releases directly for large files.')
+                  with p.open('rb') as f:
+                      if f.read(42).startswith(b'version https://git-lfs.github.com/spec/v1'): raise ValueError(f'LFS pointer: {p}; use Releases directly.')
+                  dest=p.as_posix().casefold()
+                  if dest in names: raise ValueError(f'Duplicate destination: {p}')
+                  names.add(dest)
+                  sha=digest(p)
+                  asset=hashlib.sha256(p.as_posix().encode()).hexdigest()[:16]+'-'+sha+p.suffix.lower()
+                  planned.append((p,asset,dict(folder=p.parent.as_posix(),fileName=p.name,url=PREFIX+asset,size=size,sha256=sha)))
+          if planned:
+              r=gh('release','view',TAG,'--json','assets',check=False,capture=True)
+              if r.returncode: gh('release','create',TAG,'--title','Optional library files','--notes','Authorized folder content for in-app library sync.','--latest=false')
+              def assets():
+                  return {a['name']:a['size'] for a in json.loads(gh('release','view',TAG,'--json','assets',capture=True).stdout)['assets']}
+              found=assets()
+              with tempfile.TemporaryDirectory() as temp:
+                  for p,name,e in planned:
+                      if name in found:
+                          if found[name]!=e['size']: raise RuntimeError(f'Unexpected asset size: {name}')
+                          continue
+                      dest=Path(temp)/name; shutil.copyfile(p,dest)
+                      gh('release','upload',TAG,str(dest)); dest.unlink()
+              found=assets()
+              for _,name,e in planned:
+                  if found.get(name)!=e['size']: raise RuntimeError(f'Upload missing or mismatched: {name}')
+          manifest['files']=manual+[e for _,_,e in planned]
+          if manifest['files'] != existing:
+              temp=manifest_path.with_suffix('.json.tmp')
+              temp.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+chr(10),encoding='utf-8')
+              temp.replace(manifest_path)
+          print(f'Preserved {len(manual)} manual files; published {len(planned)} folder files.')
+          PY
+      - name: Commit folders and manifest
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md manifest.json assets bgphoto bgv font idx mp3s scoring songs sound videos
+          if ! git diff --cached --quiet; then
+            git commit -m 'Sync optional library folders and manifest'
+            git push origin HEAD:main
+          fi
