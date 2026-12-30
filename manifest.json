@@ -1,22 +1,11 @@
 {
   "version": 1,
-  "folders": [
-    "assets",
-    "bgphoto",
-    "bgv",
-    "font",
-    "idx",
-    "mp3s",
-    "scoring",
-    "songs",
-    "sound",
-    "videos"
-  ],
+  "folders": ["assets", "bgphoto", "bgv", "font", "idx", "mp3s", "scoring", "songs", "sound", "videos"],
   "remote": {
-    "versionName": "1.0.0",
+    "versionName": "1.0.1",
     "port": 1015,
-    "apkUrl": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/remote-v1.0.0/RachaOke-Remote-1.0.0.apk",
-    "sha256": "3697b2fdf9e6e39d0dabaacd2dc002bb2e4329416e50114e7fc960e9b49e4e55"
+    "apkUrl": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/remote-v1.0.1/RachaOke-Remote-1.0.1.apk",
+    "sha256": "c1c52fab74a2c0f76f43a1fcdf2d7518181e941a35e42b75be11c0afca641bb4"
   },
   "files": [
     {
