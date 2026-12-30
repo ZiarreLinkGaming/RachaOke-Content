@@ -112,12 +112,12 @@
     }
   ],
   "appUpdate": {
-    "versionCode": 536,
-    "versionName": "1.0.12",
-    "apkUrl": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/v1.0.12/RachaOke-1.0.12.apk",
-    "size": 34680261,
-    "sha256": "c23ea96a93abcff1a0367818adb94f43248939521a51041d96642c809af2edb7",
-    "changelog": "Refined charcoal Monokai keypad, golden text and pink backspace; flat tile-colored songbook pages, readable search fields, header artwork and divider rows.",
-    "forceUpdate": false
+    "versionCode": 538,
+    "versionName": "1.0.14",
+    "apkUrl": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/v1.0.14/RachaOke-1.0.14.apk",
+    "size": 34718673,
+    "sha256": "3262725e98ce907ca5a7578f79163ed6cd2719363ffc0bed50b2e7d8c704ac54",
+    "changelog": "Larger centered artwork above titles, Hall of Fame trophy, fun About, duplicate-tap protection, mandatory app update and no library-download Cancel.",
+    "forceUpdate": true
   }
 }
