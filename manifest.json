@@ -1,6 +1,17 @@
 {
   "version": 1,
-  "folders": ["assets", "bgphoto", "bgv", "font", "idx", "mp3s", "scoring", "songs", "sound", "videos"],
+  "folders": [
+    "assets",
+    "bgphoto",
+    "bgv",
+    "font",
+    "idx",
+    "mp3s",
+    "scoring",
+    "songs",
+    "sound",
+    "videos"
+  ],
   "remote": {
     "versionName": "1.0.1",
     "port": 1015,
@@ -35,6 +46,69 @@
       "url": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/soundfonts-001/Arachno-SoundFont-1.0.sf2",
       "size": 155405818,
       "sha256": "9a57fb3b6714e69dda12390e351b087e81fc3b1eca15c6b4bbe172799f4cf3cd"
+    },
+    {
+      "folder": "bgv/3D",
+      "fileName": "sayaw1.mp4",
+      "url": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/bgv-001/sayaw1.mp4",
+      "size": 26959884,
+      "sha256": "0c87d26387a2ac04e32c5dd00a19aedd424481e1d32ad5a5596a34d757a136b2"
+    },
+    {
+      "folder": "bgv/3D",
+      "fileName": "sayaw2.mp4",
+      "url": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/bgv-001/sayaw2.mp4",
+      "size": 31025336,
+      "sha256": "fd4a06fa86a72702ae202c46dd0e8e99ad3a089f71ca5b5257cc74fdf01c7c68"
+    },
+    {
+      "folder": "bgv/Nature",
+      "fileName": "Video1.mp4",
+      "url": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/bgv-001/Video1.mp4",
+      "size": 56434177,
+      "sha256": "fcea3e889878e0f80d9ee20af661a497b4e3f574db2d8b5427c677545962de7d"
+    },
+    {
+      "folder": "bgv/Nature",
+      "fileName": "Video2.mp4",
+      "url": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/bgv-001/Video2.mp4",
+      "size": 58451783,
+      "sha256": "6f71a84d8c04000991af350bbbfe0a2ae20430892b8839950e9c4c2632705f0e"
+    },
+    {
+      "folder": "bgv/Nature",
+      "fileName": "Video3.mp4",
+      "url": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/bgv-001/Video3.mp4",
+      "size": 57677817,
+      "sha256": "b13b333f33c57b399f0a1b5ca36f776c15a0bfd4db18b6c04bc2e853ef7b7578"
+    },
+    {
+      "folder": "bgv/Nature",
+      "fileName": "Video4.mp4",
+      "url": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/bgv-001/Video4.mp4",
+      "size": 61476385,
+      "sha256": "835c16830b1efb7459e88f774fa4d60f971a75a799551ac7f8d173d66db92230"
+    },
+    {
+      "folder": "bgphoto",
+      "fileName": "1.jpg",
+      "url": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/bgv-001/1.jpg",
+      "size": 650727,
+      "sha256": "45feeb258316b3bcbe6394ccd44a783b3f24af5aaba03a483187d4ce7f36e2b9"
+    },
+    {
+      "folder": "bgphoto",
+      "fileName": "2.jpg",
+      "url": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/bgv-001/2.jpg",
+      "size": 1005887,
+      "sha256": "82f017796d88377b415a2da321ad2ecedc007772546ccffb4b2b070ba729fd53"
+    },
+    {
+      "folder": "bgphoto",
+      "fileName": "3.jpg",
+      "url": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/bgv-001/3.jpg",
+      "size": 982150,
+      "sha256": "463aed7de2336bc6c64f86499bb7ddb0ee90abd038932b3316921490e4eaf122"
     }
   ]
 }
