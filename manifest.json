@@ -110,5 +110,14 @@
       "size": 982150,
       "sha256": "463aed7de2336bc6c64f86499bb7ddb0ee90abd038932b3316921490e4eaf122"
     }
-  ]
+  ],
+  "appUpdate": {
+    "versionCode": 536,
+    "versionName": "1.0.12",
+    "apkUrl": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/v1.0.12/RachaOke-1.0.12.apk",
+    "size": 34680261,
+    "sha256": "c23ea96a93abcff1a0367818adb94f43248939521a51041d96642c809af2edb7",
+    "changelog": "Refined charcoal Monokai keypad, golden text and pink backspace; flat tile-colored songbook pages, readable search fields, header artwork and divider rows.",
+    "forceUpdate": false
+  }
 }
