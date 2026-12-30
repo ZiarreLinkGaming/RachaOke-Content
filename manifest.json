@@ -112,12 +112,12 @@
     }
   ],
   "appUpdate": {
-    "versionCode": 539,
-    "versionName": "1.0.15",
-    "apkUrl": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/v1.0.15/RachaOke-1.0.15.apk",
-    "size": 34718673,
-    "sha256": "21aac5666b9109c348a3071dbba7bb59597d16af1fb4783950ebd4c9ba8829fe",
-    "changelog": "Correct Monokai charcoal panel and gray keys; keep golden key lettering and pink backspace. Simplify both remote labels to Remote.",
+    "versionCode": 540,
+    "versionName": "1.0.16",
+    "apkUrl": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/v1.0.16/RachaOke-1.0.16.apk",
+    "size": 34718672,
+    "sha256": "7a81e88e6df3ad2087d5e9a661ddf5505524e34293208f50e0ca6528a06633ed",
+    "changelog": "Android Remote default port 1015; iOS Remote port 1016, updated QR/address and browser WebSocket connection.",
     "forceUpdate": true
   }
 }
