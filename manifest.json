@@ -15,11 +15,11 @@
   "remote": {
     "versionName": "1.0.0",
     "port": 1015,
-    "apkUrl": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/v1.0.21/RachaOke-Remote-1.0.0.apk",
-    "sha256": "0548f3cd356377d6f062b2daef831393e8060997940fa0166aeb03dd255e0647",
-    "versionCode": 13,
-    "size": 326438,
-    "changelog": "Centered number display, logo watermark, connection drawer, automatic and manual update checks, Support, and branded menu footer.",
+    "apkUrl": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/v1.0.17/RachaOke-Remote-1.0.0.apk",
+    "sha256": "283e20c8f08cf4d6958dc46fe244b0e6d0df3d77dd4cfd2cc3efd076964f6f46",
+    "versionCode": 1,
+    "size": 704043,
+    "changelog": "Flat Default and Dark Monokai themes, branded headers, enlarged song code display, full-height lists and inline Play, 1st Reserve and Reserve actions.",
     "forceUpdate": false
   },
   "files": [
@@ -116,12 +116,12 @@
     }
   ],
   "appUpdate": {
-    "versionCode": 546,
-    "versionName": "1.0.21",
-    "apkUrl": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/v1.0.21/RachaOke-1.0.21.apk",
-    "size": 34737159,
-    "sha256": "c271ce49569ceb8819e0bcae975ed788a0bbbfd53a9dea3d4f055d83be87367e",
-    "changelog": "PiP song-selection restore, crash diagnostics, pairing QR improvements, and consolidated karaoke/remote updates.",
+    "versionCode": 548,
+    "versionName": "1.0.17",
+    "apkUrl": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/v1.0.17/RachaOke-1.0.17.apk",
+    "size": 34740030,
+    "sha256": "d5a411ae031eb74b2abb476f817fb524049eed13dce30175aec81fb8eccd45b4",
+    "changelog": "Restore MIDI decoder for song loading, isolate optional duet lyric analysis, and retain queue, pairing, diagnostics and library compatibility.",
     "forceUpdate": true
   }
 }
