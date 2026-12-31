@@ -13,10 +13,14 @@
     "videos"
   ],
   "remote": {
-    "versionName": "1.0.1",
+    "versionName": "1.0.0",
     "port": 1015,
-    "apkUrl": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/remote-v1.0.1/RachaOke-Remote-1.0.1.apk",
-    "sha256": "c1c52fab74a2c0f76f43a1fcdf2d7518181e941a35e42b75be11c0afca641bb4"
+    "apkUrl": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/v1.0.21/RachaOke-Remote-1.0.0.apk",
+    "sha256": "0548f3cd356377d6f062b2daef831393e8060997940fa0166aeb03dd255e0647",
+    "versionCode": 13,
+    "size": 326438,
+    "changelog": "Centered number display, logo watermark, connection drawer, automatic and manual update checks, Support, and branded menu footer.",
+    "forceUpdate": false
   },
   "files": [
     {
@@ -112,12 +116,12 @@
     }
   ],
   "appUpdate": {
-    "versionCode": 540,
-    "versionName": "1.0.16",
-    "apkUrl": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/v1.0.16/RachaOke-1.0.16.apk",
-    "size": 34718672,
-    "sha256": "7a81e88e6df3ad2087d5e9a661ddf5505524e34293208f50e0ca6528a06633ed",
-    "changelog": "Android Remote default port 1015; iOS Remote port 1016, updated QR/address and browser WebSocket connection.",
+    "versionCode": 546,
+    "versionName": "1.0.21",
+    "apkUrl": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/v1.0.21/RachaOke-1.0.21.apk",
+    "size": 34737159,
+    "sha256": "c271ce49569ceb8819e0bcae975ed788a0bbbfd53a9dea3d4f055d83be87367e",
+    "changelog": "PiP song-selection restore, crash diagnostics, pairing QR improvements, and consolidated karaoke/remote updates.",
     "forceUpdate": true
   }
 }
