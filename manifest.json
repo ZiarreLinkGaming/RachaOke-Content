@@ -123,12 +123,12 @@
     }
   ],
   "appUpdate": {
-    "versionCode": 548,
-    "versionName": "1.0.17",
-    "apkUrl": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/v1.0.17/RachaOke-1.0.17.apk",
-    "size": 34740030,
-    "sha256": "d5a411ae031eb74b2abb476f817fb524049eed13dce30175aec81fb8eccd45b4",
-    "changelog": "Restore MIDI decoder for song loading, isolate optional duet lyric analysis, and retain queue, pairing, diagnostics and library compatibility.",
+    "versionCode": 558,
+    "versionName": "1.0.18",
+    "apkUrl": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/v1.0.18/RachaOke-1.0.18.apk",
+    "size": 56094418,
+    "sha256": "3f5501fbcfa2bc7abfb65fe08a3d9e5f8d96d44871c0b69d33aa135c523e8e6e",
+    "changelog": "Native BASSMIDI default on all devices, mobile-only optional SpessaSynth, simpler search and MIDI settings, improved download progress, tagged lyric colors, Monokai arrow and lightweight diagnostics.",
     "forceUpdate": true
   }
 }
