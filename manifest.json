@@ -113,6 +113,13 @@
       "url": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/bgv-001/3.jpg",
       "size": 982150,
       "sha256": "463aed7de2336bc6c64f86499bb7ddb0ee90abd038932b3316921490e4eaf122"
+    },
+    {
+      "folder": "songs",
+      "fileName": "SHEAN - Ako Ang Bagyo.mid",
+      "url": "https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/library-sync/6484cc6f9153ef50-464a78c3a36d6f9ef796781d5d49e7521c325da816c5e158cd86c8e6eb42a6eb.mid",
+      "size": 98605,
+      "sha256": "464a78c3a36d6f9ef796781d5d49e7521c325da816c5e158cd86c8e6eb42a6eb"
     }
   ],
   "appUpdate": {
