@@ -1,0 +1,65 @@
+name: One-time verified R2 migration
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rachaoke-r2-migration
+  cancel-in-progress: false
+jobs:
+  copy-five-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6da346944405b881f469c53afe34e8a7bac1f40f
+          lfs: false
+          persist-credentials: false
+      - name: Download only three approved LFS banks
+        run: git lfs pull --include="sound/dreamsam.sf2,sound/generaluser-gs.sf2,sound/platinum-major.sf2" --exclude=""
+      - name: Copy and verify remaining assets (no overwrite)
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_MIGRATION_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_MIGRATION_SECRET_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, pathlib, subprocess, tempfile
+          assets = [
+              ('idx/rachaidx', 1797052, 'd748df7f5982baba2fa99d7b178272033812775f3638b297caa45661c435cb06', 'https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/catalog-001/rachaidx'),
+              ('idx/rachablob', 606828544, '4e71f9d3b520832b59b6b0b94766ff059018c85a920a0f2d0a592a2bd54845ef', 'https://github.com/ZiarreLinkGaming/RachaOke-Content/releases/download/catalog-001/rachablob'),
+              ('sound/dreamsam.sf2', 1323085196, '08b9e1d0d13eaed8eb8248cfcb5e22dc5e8cca161ecac4a50dd774e3f0086f97', ''),
+              ('sound/generaluser-gs.sf2', 32319396, '9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe', ''),
+              ('sound/platinum-major.sf2', 486788520, 'f831c2da36954bb49ae2b6077d28eea89044a42da4392840f3b26ccd45756eea', '')]
+          endpoint = 'https://b5a9b53aba2fbe39677d76320fd056a1.r2.cloudflarestorage.com'
+          bucket = 'rachaoke'
+          assert os.environ.get('AWS_ACCESS_KEY_ID') and os.environ.get('AWS_SECRET_ACCESS_KEY'), 'Temporary credentials required'
+          def run(*cmd, **kwargs):
+              return subprocess.run(cmd, check=True, **kwargs)
+          def s3(*args, **kwargs):
+              return run('aws', '--endpoint-url', endpoint, 's3api', *args, **kwargs)
+          def validate(p, size, sha):
+              assert p.stat().st_size == size, 'Length mismatch'
+              with p.open('rb') as f:
+                  assert hashlib.file_digest(f, 'sha256').hexdigest() == sha, 'Hash mismatch'
+          with tempfile.TemporaryDirectory() as scratch:
+              for i,(key,size,sha,url) in enumerate(assets,1):
+                  src = pathlib.Path(scratch)/'source' if url else pathlib.Path(key)
+                  if url:
+                      run('curl','--fail','--silent','--show-error','--location','--retry','2','--max-time','600','--output',str(src),url)
+                  validate(src,size,sha)
+                  head = subprocess.run(['aws','--endpoint-url',endpoint,'s3api','head-object','--bucket',bucket,'--key',key],capture_output=True,text=True)
+                  if head.returncode != 0:
+                      if '404' not in head.stderr and 'Not Found' not in head.stderr:
+                          raise RuntimeError('Cannot inspect '+key)
+                      s3('put-object','--bucket',bucket,'--key',key,'--body',str(src),'--metadata','sha256='+sha,'--if-none-match','*',stdout=subprocess.DEVNULL)
+                  dst=pathlib.Path(scratch)/'verify'
+                  s3('get-object','--bucket',bucket,'--key',key,str(dst),stdout=subprocess.DEVNULL)
+                  validate(dst,size,sha)
+                  dst.unlink()
+                  if url: src.unlink()
+                  print(f'Verified {i}/5: {key}',flush=True)
+          PY
